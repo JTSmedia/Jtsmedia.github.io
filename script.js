@@ -47,8 +47,8 @@
       setTimeout(() => el.classList.remove('risen'), 1500);
       const n = $('[data-count]', el); if (n) count(n);
     }), { rootMargin: '0px 0px -7% 0px' });
-    $$('main .band .two > *, main .plate, .facts > div, .voices > *, .voice > *').forEach(el => {
-      if (el.getBoundingClientRect().top < innerHeight) return;
+    $$('main .band .two > *, main .plate, .facts > div, .across > li, .voices > *, .voice > *').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight || (location.hash && location.hash === '#' + el.closest('section').id)) return;
       el.style.setProperty('--d', [...el.parentElement.children].indexOf(el) * .1 + 's'); el.classList.add('rise'); seen.observe(el);
     });
 
